@@ -52,6 +52,21 @@ This project tries to circumvent that, though it sometimes fails too.
 
 ---
 
+## Running It
+
+```bash
+cd path/to/myanimeterminal
+python3 -m venv .venv               # only the first time
+source .venv/bin/activate           # every new terminal (Windows: .venv\Scripts\activate)
+python3 -m pip install -r requirements.txt   # only the first time
+python3 app.py                      # add --debug for more detail in the terminal
+```
+
+Messages and errors (with full tracebacks) show up in the terminal and are saved to `logs/myanimeterminal.log`.  
+The code lives in `anime_terminal/`; `anime_terminal/__init__.py` lists what each file does.
+
+---
+
 ## License & Usage
 
 Finally, feel free to **use, modify, and adapt this code as you see fit**.  

@@ -30,3 +30,7 @@ dist/
 
 # Checkpoints.
 .ipynb_checkpoints
+
+# App logs and the user favorites file.
+logs/
+saved_titles.csv

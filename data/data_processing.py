@@ -1,6 +1,10 @@
 import pandas as pd
 import numpy as np
 import os
+from pathlib import Path
+
+# Folder of this script, so it works no matter where you run it from.
+DATA_DIR = Path(__file__).resolve().parent
 
 # settings.
 pd.set_option('display.max_rows', None)
@@ -132,12 +136,12 @@ def exporter(df, name):
     data.to_csv(name)
 
 def main():
-    anime_info = load_data("anime_info.csv", "\t")
-    anime_rec = load_data("user_recomendations.csv", "\t")
+    anime_info = load_data(DATA_DIR / "anime_info.csv", "\t")
+    anime_rec = load_data(DATA_DIR / "user_recomendations.csv", "\t")
     anime_info_processed = anime_processor(anime_info)
     anime_rec_processed = recomendation_processor(anime_rec)
-    exporter(anime_info_processed, "anime_info_processed.csv")
-    exporter(anime_rec_processed, "anime_rec_processed.csv")
+    exporter(anime_info_processed, DATA_DIR / "anime_info_processed.csv")
+    exporter(anime_rec_processed, DATA_DIR / "anime_rec_processed.csv")
 
 if __name__ == "__main__":
     main()

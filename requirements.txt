@@ -1,0 +1,10 @@
+# Install with:  python3 -m pip install -r requirements.txt
+# Tkinter is not on PyPI. It ships with the python.org installer; with Homebrew run: brew install python-tk
+pandas
+numpy
+pyyaml
+requests
+pillow
+fuzzywuzzy
+python-Levenshtein
+jikanpy
