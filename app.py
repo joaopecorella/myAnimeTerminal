@@ -23,7 +23,7 @@ class AnimeApp(tk.Tk):
 
         self.title("myAnimeTerminal")
         self.geometry(f"1280x854+200+0")
-        self.resizable(False, False)
+        self.resizable(True, True)
         self.configure(background= "#000000", borderwidth = 0.0)
         
         style(self) # still insecure about this line!
@@ -32,14 +32,14 @@ class AnimeApp(tk.Tk):
         self.state = {
             "genres": self.load_config("config.yaml", "genres"),
             "studios": self.load_config("config.yaml", "studios"),
-            "anime_info": self.load_data(r"data\anime_info_processed.csv"),
-            "users_recomendations": self.load_data(r"data\anime_rec_processed.csv"),
+            "anime_info": self.load_data(r"data/anime_info_processed.csv"),
+            "users_recomendations": self.load_data(r"data/anime_rec_processed.csv"),
             "authors": authors,
             "casey_computer_sequence": casey_computer_sequence,
             "casey_computer_name": casey_computer_name, 
             "fugitive": fugitive}
         
-        self.image_loader(filepath = r"misc\gui_design.png", x_loc = 0, y_loc = 0)
+        self.image_loader(filepath = r"misc/gui_design.png", x_loc = 0, y_loc = 0)
         
         self.animation_sequence()
 
@@ -173,13 +173,13 @@ class AnimeApp(tk.Tk):
             for i in wrapped.split(" "):
                 j = string_var.get()
                 label.insert("end", i + " " + j)
-                self.update()
+                #self.update()
                 
         elif speed == "slow":
             for i in wrapped:
                 j = string_var.get()
                 label.insert("end", i + j)
-                self.update()
+                #self.update()
         else:
             raise ValueError(f"Speed argument is improperly determined.\nUse: 'fast' or 'slow'.\nUsed: {speed}")
         
@@ -187,6 +187,8 @@ class AnimeApp(tk.Tk):
             label._tag = "delete_me"
         
         return label
+
+        # If MacOS, does not use self.update.
     
     def rolling_effect(self, text:str, font_size:int, width_int:int, height_int:int, x_loc:int, y_loc:int):
             """ 
@@ -245,12 +247,12 @@ class AnimeApp(tk.Tk):
 
         authors_name = self.typewritter_effect(text= authors[f"{random_int}"], font_size= 28, speed= "slow", break_line = 38, width_int = 25, height_int = 1, x_loc = 27, y_loc = 29, home_screen_return= False)
         authors_message = self.typewritter_effect(text = messages[f"{random_int}"],font_size= 17, speed= "fast", break_line = 38, width_int = 40, height_int = 14, x_loc = 27, y_loc = 102, home_screen_return = False)
-        human_incomplete_image = self.image_loader(filepath = r"misc\incomplete_resized.gif", x_loc= 26, y_loc = 459)
-        neon_city_image = self.image_loader(filepath = r"misc\contender_resized.gif", x_loc= 456, y_loc = 24)
-        map_city_image = self.image_loader(filepath=  r"misc\map_with_effect_resized.png", x_loc= 457, y_loc= 460)  
-        fugitive_image = self.image_loader(filepath = r"misc\kav_effect_resized.png", x_loc = 846, y_loc = 26)
+        human_incomplete_image = self.image_loader(filepath = r"misc/incomplete_resized.gif", x_loc= 26, y_loc = 459)
+        neon_city_image = self.image_loader(filepath = r"misc/contender_resized.gif", x_loc= 456, y_loc = 24)
+        map_city_image = self.image_loader(filepath=  r"misc/map_with_effect_resized.png", x_loc= 457, y_loc= 460)  
+        fugitive_image = self.image_loader(filepath = r"misc/kav_effect_resized.png", x_loc = 846, y_loc = 26)
         fugitive_status = self.typewritter_effect(text = fugitive["1"], font_size= 15, break_line= 30, speed = "slow", height_int= 7, width_int= 32, x_loc= 997, y_loc= 28, home_screen_return = False)
-        ghost_gif = self.image_loader(filepath = r"misc\ghost_image_resized.gif", x_loc = 845, y_loc = 200)
+        ghost_gif = self.image_loader(filepath = r"misc/ghost_image_resized.gif", x_loc = 845, y_loc = 200)
         rolling_message = self.rolling_effect(text = rolling_type_message[f"{random_int}"], font_size = 38, width_int= 55, height_int = 1, x_loc= 27, y_loc= 748)
 
     def cbox(self, text:str, row:int, exploration:callable):
@@ -306,16 +308,16 @@ class AnimeApp(tk.Tk):
 
             filtered_data = data[data["Genres"].str.contains(selected, na=False)]
             sorted_data = filtered_data.sort_values("Completed_count", ascending = False)
-            sorted_data.drop(["Unnamed: 0", "Anime_id", "Completed_count", "Genres"], axis = 1, inplace = True)
+            sorted_data_dropped = sorted_data.drop(["Unnamed: 0", "Anime_id", "Completed_count", "Genres"], axis = 1)
 
             sorted_by_status = self.typewritter_effect(text = f"> SYSTEM:: {selected.upper()}", font_size = 28, break_line= 38, speed = "slow", width_int= 49, height_int= 1, x_loc= 462, y_loc= 388, home_screen_return= True)
             
-            tree = ttk.Treeview(window, columns=list(sorted_data.columns), show="headings")
+            tree = ttk.Treeview(window, columns=list(sorted_data_dropped.columns), show="headings")
             tree._tag = "delete_me"
                 
-            for column in sorted_data.columns:
+            for column in sorted_data_dropped.columns:
                 tree.heading(column, text=column)
-            for _, row in sorted_data.iterrows():
+            for _, row in sorted_data_dropped.iterrows():
                 tree.insert("", "end", values=list(row))
                 
             tree.pack(expand=True, fill='both')
@@ -328,16 +330,16 @@ class AnimeApp(tk.Tk):
             
             filtered_data = data[data["Studios"].str.contains(selected, na=False)]
             sorted_data = filtered_data.sort_values("Completed_count", ascending = False)
-            sorted_data.drop(["Unnamed: 0", "Anime_id", "Completed_count", "Genres"], axis = 1, inplace = True)
+            sorted_data_dropped = sorted_data.drop(["Unnamed: 0", "Anime_id", "Completed_count", "Genres"], axis = 1)
 
             sorted_by_status = self.typewritter_effect(text = f"> SYSTEM:: {selected.upper()}", font_size = 28, break_line= 38, speed = "slow", width_int= 49, height_int= 1, x_loc= 462, y_loc= 388, home_screen_return = True)
 
-            tree = ttk.Treeview(window, columns=list(sorted_data.columns), show="headings")
+            tree = ttk.Treeview(window, columns=list(sorted_data_dropped.columns), show="headings")
             tree._tag = "delete_me"
 
-            for column in sorted_data.columns:
+            for column in sorted_data_dropped.columns:
                 tree.heading(column, text=column)
-            for _, row in sorted_data.iterrows():
+            for _, row in sorted_data_dropped.iterrows():
                 tree.insert("", "end", values=list(row))
                 
             tree.pack(expand=True, fill='both')
