@@ -29,3 +29,8 @@ LOG_FILE = LOG_DIR / "myanimeterminal.log"
 def misc(filename: str) -> Path:
     """Returns the full path of an image inside misc/."""
     return MISC_DIR / filename
+
+if not ANIME_INFO_FILE.exists() or not ANIME_REC_FILE.exists():
+    from data.data_processing import main as data_processing
+    data_processing()
+
